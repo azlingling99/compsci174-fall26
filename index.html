@@ -3,21 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aleena's Compsci174CN Showcase Wall</title>
+  <title>Aleena's Compsci Showcase Wall</title>
 
-  <!-- =====================================================================
-       STYLE (CSS) — this controls how everything LOOKS.
-       Easiest place to start: change the colors and fonts in :root below.
-       ===================================================================== -->
   <style>
     :root {
-      --bg: #eaf2fb;
-      --card: #f8fbff;
+      color-scheme: light;
+      --page-start: #eaf2fb;
+      --page-mid: #f4f8fd;
+      --page-end: #e8f1fb;
+      --card: #ffffff;
+      --card-soft: #f1f7fe;
       --ink: #203653;
       --muted: #617792;
-      --accent: #6f9fd2;
+      --accent: #8fb3dc;
+      --accent-ink: #17385f;
+      --border: #c3d5e9;
+      --tag-bg: #e1ecf8;
+      --tag-ink: #536d8a;
+      --input-bg: #ffffff;
+      --drop-bg: #f7faff;
+      --shadow: 0 5px 18px rgba(68, 105, 148, .10);
       --radius: 16px;
       --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    body[data-theme="dark"] {
+      color-scheme: dark;
+      --page-start: #101827;
+      --page-mid: #172337;
+      --page-end: #111d30;
+      --card: #1d2b40;
+      --card-soft: #22334b;
+      --ink: #e7eef8;
+      --muted: #a8bad1;
+      --accent: #9bbde5;
+      --accent-ink: #14263d;
+      --border: #405571;
+      --tag-bg: #304660;
+      --tag-ink: #d0e0f2;
+      --input-bg: #17263a;
+      --drop-bg: #192a40;
+      --shadow: 0 7px 22px rgba(0, 0, 0, .22);
     }
 
     * { box-sizing: border-box; }
@@ -25,27 +51,42 @@
     body {
       margin: 0;
       font-family: var(--font);
-      background: linear-gradient(135deg, #eaf2fb 0%, #f4f8fd 52%, #e8f1fb 100%);
+      background: linear-gradient(135deg, var(--page-start) 0%, var(--page-mid) 52%, var(--page-end) 100%);
       color: var(--ink);
       line-height: 1.5;
-      position: relative;
-      isolation: isolate;
+      min-height: 100vh;
+      transition: background .2s ease, color .2s ease;
     }
 
     header {
-      position: relative;
-      z-index: 1;
       padding: 2.5rem 1rem 1.25rem;
       text-align: center;
       position: relative;
-      isolation: isolate;
     }
+
     header h1 { margin: 0; font-size: 2.2rem; }
-    header p  { margin: .25rem 0 0; color: var(--muted); }
+    header p { margin: .25rem 0 0; color: var(--muted); }
+
+    .theme-toggle {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .5rem .85rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 650;
+      box-shadow: var(--shadow);
+    }
+
+    .theme-toggle:hover { filter: brightness(.97); }
 
     main {
-      position: relative;
-      z-index: 1;
       max-width: 1100px;
       margin: 0 auto;
       padding: 1rem;
@@ -54,48 +95,58 @@
       gap: 1.5rem;
       align-items: start;
     }
+
     @media (max-width: 800px) {
       main { grid-template-columns: 1fr; }
-      body::before {
-        width: 85vw;
-        left: -42vw;
-        opacity: .48;
-      }
-      body::after {
-        width: 90vw;
-        right: -48vw;
-        opacity: .48;
-      }
-      header::before { width: 80vw; left: -18vw; }
-      header::after { width: 72vw; right: -18vw; }
+      header { padding-top: 4.2rem; }
+      .theme-toggle { top: .75rem; right: .75rem; }
+      form { position: static; }
     }
 
-    /* ---------- The "new post" form ---------- */
     form {
-      background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(241,247,254,.96));
+      background: linear-gradient(145deg, var(--card), var(--card-soft));
       padding: 1.25rem;
-      border: 1px solid rgba(135, 169, 207, .30);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: 0 5px 18px rgba(68, 105, 148, .10);
+      box-shadow: var(--shadow);
       position: sticky;
       top: 1rem;
     }
+
     form h2 { margin-top: 0; font-size: 1.2rem; }
     label { display: block; font-size: .85rem; font-weight: 600; margin: .75rem 0 .25rem; }
+
     input, select, textarea {
       width: 100%;
       padding: .55rem .65rem;
-      border: 1px solid #c3d5e9;
+      border: 1px solid var(--border);
       border-radius: 8px;
       font: inherit;
-      background: #ffffff;
-      color: #203653;
+      background: var(--input-bg);
+      color: var(--ink);
     }
+
+    input::placeholder, textarea::placeholder { color: var(--muted); opacity: .8; }
     textarea { min-height: 110px; resize: vertical; }
-    input[type="file"] { padding: .45rem; background: #f7faff; font-size: .85rem; }
-    .field-help { display: block; margin-top: .2rem; color: var(--muted); font-size: .75rem; font-weight: 400; }
-    .upload-dropzone { border: 1.5px dashed #9bb8d8; border-radius: 10px; padding: .75rem; background: #f7faff; transition: background .15s, border-color .15s; }
-    .upload-dropzone.dragover { background: #e8f2ff; border-color: #527fae; }
+    input[type="file"] { padding: .45rem; background: var(--drop-bg); font-size: .85rem; }
+
+    .field-help {
+      display: block;
+      margin-top: .2rem;
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 400;
+    }
+
+    .upload-dropzone {
+      border: 1.5px dashed var(--border);
+      border-radius: 10px;
+      padding: .75rem;
+      background: var(--drop-bg);
+      transition: background .15s, border-color .15s;
+    }
+
+    .upload-dropzone.dragover { background: var(--tag-bg); border-color: var(--accent); }
 
     button {
       font: inherit;
@@ -103,32 +154,35 @@
       border: none;
       border-radius: 999px;
       padding: .55rem 1.1rem;
-      background: #8fb3dc;
-      color: #17385f;
+      background: var(--accent);
+      color: var(--accent-ink);
       font-weight: 600;
     }
+
     button:disabled { opacity: .5; cursor: wait; }
-    form button { margin-top: 1rem; width: 100%; }
+    form button[type="submit"] { margin-top: 1rem; width: 100%; }
 
     #status { font-size: .85rem; color: var(--muted); min-height: 1.2em; margin-top: .5rem; }
-    #status.error { color: #b91c1c; }
+    #status.error { color: #e06b6b; }
 
-    /* ---------- The wall of posts ---------- */
     #wall {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 1rem;
     }
+
     .post {
-      background: linear-gradient(150deg, rgba(255,255,255,.99), rgba(242,247,253,.97));
-      border: 1px solid rgba(135, 169, 207, .26);
+      background: linear-gradient(150deg, var(--card), var(--card-soft));
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 1rem 1.1rem;
-      box-shadow: 0 5px 18px rgba(68, 105, 148, .09);
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       gap: .4rem;
+      min-width: 0;
     }
+
     .post .kind {
       align-self: flex-start;
       font-size: .7rem;
@@ -137,31 +191,36 @@
       font-weight: 700;
       padding: .15rem .55rem;
       border-radius: 999px;
-      background: #e1ecf8;
-      color: #536d8a;
+      background: var(--tag-bg);
+      color: var(--tag-ink);
     }
+
     .post h3 { margin: 0; font-size: 1.1rem; }
-    .post .body { margin: 0; white-space: pre-wrap; }
-    .post img { width: 100%; border-radius: 8px; }
-    .post a { color: #527fae; word-break: break-all; }
+    .post .body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .post img { width: 100%; border-radius: 8px; object-fit: contain; max-height: 360px; }
+    .post a { color: var(--accent); word-break: break-all; }
+
     .post footer {
       margin-top: auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: .5rem;
       font-size: .8rem;
       color: var(--muted);
       padding-top: .5rem;
     }
+
     .like {
       background: transparent;
-      color: #527fae;
+      color: var(--accent);
       border: 1px solid currentColor;
       padding: .2rem .7rem;
+      white-space: nowrap;
     }
+
     .empty { color: var(--muted); text-align: center; grid-column: 1 / -1; }
 
-    /* ---------- Post filters ---------- */
     .wall-toolbar {
       display: flex;
       justify-content: flex-end;
@@ -169,61 +228,43 @@
       gap: .6rem;
       margin-bottom: 1rem;
     }
-    .wall-toolbar label {
-      margin: 0;
-      color: var(--muted);
+
+    .wall-toolbar label { margin: 0; color: var(--muted); }
+    .wall-toolbar select { width: auto; min-width: 150px; }
+
+    .surprise-button {
+      background: var(--tag-bg);
+      color: var(--tag-ink);
+      border: 1px solid var(--border);
+      white-space: nowrap;
     }
-    .wall-toolbar select {
-      width: auto;
-      min-width: 150px;
+
+    .post.surprise-highlight {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent), var(--shadow);
+    }
+
+    @media (max-width: 480px) {
+      header h1 { font-size: 1.7rem; }
+      .wall-toolbar { justify-content: flex-start; flex-wrap: wrap; }
+      .post footer { align-items: flex-start; }
     }
   </style>
 </head>
 <body>
-  <div class="watercolor-mid" aria-hidden="true">
-    <svg class="watercolor-art" viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="washBlueA" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#a9c8e9" stop-opacity="0"/>
-          <stop offset=".28" stop-color="#83add9" stop-opacity=".46"/>
-          <stop offset=".62" stop-color="#b5d0ec" stop-opacity=".62"/>
-          <stop offset="1" stop-color="#8eb6df" stop-opacity="0"/>
-        </linearGradient>
-        <linearGradient id="washBlueB" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stop-color="#c4d9ef" stop-opacity="0"/>
-          <stop offset=".35" stop-color="#9bbce1" stop-opacity=".58"/>
-          <stop offset=".72" stop-color="#729fd0" stop-opacity=".34"/>
-          <stop offset="1" stop-color="#c4d9ef" stop-opacity="0"/>
-        </linearGradient>
-        <linearGradient id="washBlueC" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#d0e1f2" stop-opacity="0"/>
-          <stop offset=".5" stop-color="#a4c3e5" stop-opacity=".48"/>
-          <stop offset="1" stop-color="#d0e1f2" stop-opacity="0"/>
-        </linearGradient>
-        <filter id="watercolorTexture" x="-15%" y="-30%" width="130%" height="160%">
-          <feTurbulence type="fractalNoise" baseFrequency=".012 .045" numOctaves="2" seed="8" result="grain"/>
-          <feDisplacementMap in="SourceGraphic" in2="grain" scale="13" xChannelSelector="R" yChannelSelector="G"/>
-        </filter>
-      </defs>
-
-      <!-- Long, flowing strokes with curved, hand-painted movement -->
-      <g fill="none" stroke-linecap="round" filter="url(#watercolorTexture)">
-        <path d="M-90 485 C145 360, 250 590, 470 470 S820 360, 1030 470 S1290 560, 1530 390"
-              stroke="url(#washBlueA)" stroke-width="108" opacity=".74"/>
-        <path d="M-70 555 C155 445, 310 650, 535 535 S850 435, 1070 535 S1320 615, 1510 475"
-              stroke="url(#washBlueB)" stroke-width="66" opacity=".68"/>
-        <path d="M-60 390 C165 300, 285 455, 500 380 S825 300, 1010 390 S1300 455, 1510 320"
-              stroke="url(#washBlueC)" stroke-width="42" opacity=".76"/>
-        <path d="M80 690 C270 600, 390 740, 590 665 S900 600, 1090 690 S1300 745, 1460 650"
-              stroke="url(#washBlueA)" stroke-width="34" opacity=".55"/>
-      </g>
-    </svg>
-  </div>
-
-  <!-- =====================================================================
-       STRUCTURE (HTML) — this is WHAT is on the page.
-       ===================================================================== -->
   <header>
+    <button
+      id="theme-toggle"
+      class="theme-toggle"
+      type="button"
+      aria-label="Switch to dark mode"
+      aria-pressed="false"
+    >
+      <span id="theme-icon" aria-hidden="true">☾</span>
+      <span id="theme-label">Dark mode</span>
+    </button>
+
     <h1>Aleena's Compsci Showcase Wall</h1>
     <p>Stories, songs, images and data sites made this semester.</p>
   </header>
@@ -236,8 +277,7 @@
       <input id="author" maxlength="30" required />
 
       <label for="kind">What is it?</label>
-      <!-- DATABASE: do not change the value="..." parts. The database only
-           accepts these five values. You CAN change the visible words. -->
+      <!-- DATABASE: Keep the option values exactly as they are. -->
       <select id="kind">
         <option value="story">Story</option>
         <option value="song">Song / video</option>
@@ -270,18 +310,19 @@
       <label for="image-file">Image file (optional)</label>
       <div class="upload-dropzone" id="image-dropzone">
         <input id="image-file" type="file" accept="image/*" />
-        <span class="field-help">Choose an image or drag and drop it here. Images upload to the class site's Supabase Storage.</span>
+        <span class="field-help">Choose an image or drag and drop it here. Images upload to the site's Supabase Storage.</span>
       </div>
 
       <label for="link">Link (optional, must start with https://)</label>
       <input id="link" type="url" maxlength="500" placeholder="https://…" />
 
       <button type="submit">Post to the wall</button>
-      <div id="status"></div>
+      <div id="status" role="status" aria-live="polite"></div>
     </form>
 
     <div class="wall-content">
       <div class="wall-toolbar">
+        <button id="surprise-button" class="surprise-button" type="button">Surprise me</button>
         <label for="kind-filter">Filter posts:</label>
         <select id="kind-filter">
           <option value="all">All kinds</option>
@@ -291,6 +332,13 @@
           <option value="data">Data website</option>
           <option value="other">Other</option>
         </select>
+
+        <label for="sort-filter">Sort by:</label>
+        <select id="sort-filter">
+          <option value="recent">Most recent</option>
+          <option value="shortest">Shortest</option>
+          <option value="alphabetical">Alphabetical order</option>
+        </select>
       </div>
 
       <section id="wall">
@@ -299,17 +347,10 @@
     </div>
   </main>
 
-  <!-- =====================================================================
-       BEHAVIOR (JavaScript) — this is what the page DOES.
-       ===================================================================== -->
   <script type="module">
     import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-    // -----------------------------------------------------------------
-    // DATABASE: don't change anything marked DATABASE. The database
-    // expects these exact names: table "posts"; columns author, kind,
-    // title, body, link, likes, created_at; function "like_post".
-    // ------------------------------------------------------------------
+    // DATABASE: Do not change these Supabase settings.
     const SUPABASE_URL = "https://bpairtdwmmvhvzicysyg.supabase.co";
     const SUPABASE_KEY = "sb_publishable_Tqgj-0TD68-Q5d5bZHWPzw_PNMooDjR";
 
@@ -317,20 +358,61 @@
     const form = document.getElementById("post-form");
     const statusEl = document.getElementById("status");
     const kindFilter = document.getElementById("kind-filter");
+    const sortFilter = document.getElementById("sort-filter");
     const imageFileInput = document.getElementById("image-file");
     const imageDropzone = document.getElementById("image-dropzone");
+
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeLabel = document.getElementById("theme-label");
+    const themeIcon = document.getElementById("theme-icon");
+    const surpriseButton = document.getElementById("surprise-button");
+
     const IMAGE_BUCKET = "post-images";
     const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+    const THEME_STORAGE_KEY = "showcase-wall-theme";
 
-    // Redraw the wall whenever the selected post kind changes.
+    // Restore the user's previous theme choice. Default to light mode.
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      document.body.dataset.theme = isDark ? "dark" : "light";
+      themeLabel.textContent = isDark ? "Light mode" : "Dark mode";
+      themeIcon.textContent = isDark ? "☀" : "☾";
+      themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+    }
+
+    let savedTheme = "light";
+    try {
+      const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+      if (storedTheme === "dark" || storedTheme === "light") savedTheme = storedTheme;
+    } catch (error) {
+      // If browser storage is unavailable, the toggle still works for this visit.
+    }
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.body.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+      } catch (error) {
+        // Ignore storage errors; the theme remains changed until the page reloads.
+      }
+    });
+
     kindFilter.addEventListener("change", drawWall);
+    sortFilter.addEventListener("change", drawWall);
 
     // Allow users to drag and drop an image into the upload area.
     imageDropzone.addEventListener("dragover", (event) => {
       event.preventDefault();
       imageDropzone.classList.add("dragover");
     });
-    imageDropzone.addEventListener("dragleave", () => imageDropzone.classList.remove("dragover"));
+
+    imageDropzone.addEventListener("dragleave", () => {
+      imageDropzone.classList.remove("dragover");
+    });
+
     imageDropzone.addEventListener("drop", (event) => {
       event.preventDefault();
       imageDropzone.classList.remove("dragover");
@@ -342,23 +424,43 @@
       }
     });
 
-    if (SUPABASE_URL.startsWith("PASTE")) {
-      wall.innerHTML = '<p class="empty">Not connected yet: paste the project URL and key into index.html.</p>';
-      throw new Error("Supabase not configured");
-    }
-
     const db = createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    // All posts we know about, keyed by id.
     const posts = new Map();
+    let surprisePostId = null;
 
-    // ---------- Showing posts ----------
+    surpriseButton.addEventListener("click", () => {
+      const selectedKind = kindFilter.value;
+      const eligiblePosts = [...posts.values()].filter(
+        (post) => selectedKind === "all" || post.kind === selectedKind
+      );
 
-    // Only allow real web links (blocks tricks like "javascript:" links).
+      if (eligiblePosts.length === 0) {
+        surprisePostId = null;
+        drawWall();
+        return;
+      }
+
+      // Avoid selecting the same post twice in a row when alternatives exist.
+      let choices = eligiblePosts;
+      if (eligiblePosts.length > 1 && surprisePostId !== null) {
+        choices = eligiblePosts.filter((post) => String(post.id) !== String(surprisePostId));
+      }
+
+      const chosenPost = choices[Math.floor(Math.random() * choices.length)];
+      surprisePostId = chosenPost.id;
+      drawWall();
+
+      const highlightedCard = wall.querySelector(`[data-post-id="${CSS.escape(String(surprisePostId))}"]`);
+      if (highlightedCard) {
+        highlightedCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+
+    // Only allow real HTTPS web links.
     function safeLink(url) {
       try {
-        const u = new URL(url);
-        return u.protocol === "https:" ? u.href : null;
+        const parsed = new URL(url);
+        return parsed.protocol === "https:" ? parsed.href : null;
       } catch {
         return null;
       }
@@ -368,39 +470,43 @@
       return /\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(url);
     }
 
-    // Store partner and LLM details inside the existing body column so
-    // the current Supabase posts table schema does not need new columns.
-    const META_MARKER = "\\n\\n<!--SHOWCASE_META:";
+    // Store partner and LLM details in the existing body column.
+    const META_MARKER = "\n\n<!--SHOWCASE_META:";
+
     function splitBodyAndMetadata(rawBody) {
       if (!rawBody) return { body: "", partner: "", llm: "" };
+
       const markerIndex = rawBody.lastIndexOf(META_MARKER);
       if (markerIndex < 0) return { body: rawBody, partner: "", llm: "" };
+
       const jsonStart = markerIndex + META_MARKER.length;
       const jsonEnd = rawBody.indexOf("-->", jsonStart);
       if (jsonEnd < 0) return { body: rawBody, partner: "", llm: "" };
+
       try {
-        const meta = JSON.parse(rawBody.slice(jsonStart, jsonEnd));
+        const metadata = JSON.parse(rawBody.slice(jsonStart, jsonEnd));
         return {
           body: rawBody.slice(0, markerIndex).trimEnd(),
-          partner: typeof meta.partner === "string" ? meta.partner : "",
-          llm: typeof meta.llm === "string" ? meta.llm : ""
+          partner: typeof metadata.partner === "string" ? metadata.partner : "",
+          llm: typeof metadata.llm === "string" ? metadata.llm : ""
         };
       } catch {
         return { body: rawBody, partner: "", llm: "" };
       }
     }
 
-    // Upload an image to Supabase Storage and return its public URL.
     async function uploadImage(file) {
       if (!file.type.startsWith("image/")) {
         throw new Error("Please choose an image file.");
       }
+
       if (file.size > MAX_IMAGE_BYTES) {
         throw new Error("Please choose an image smaller than 8 MB.");
       }
 
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
-      const path = `${Date.now()}-${crypto.randomUUID()}-${safeName}`;
+      const uniqueId = crypto.randomUUID();
+      const path = `${Date.now()}-${uniqueId}-${safeName}`;
 
       const { error } = await db.storage.from(IMAGE_BUCKET).upload(path, file, {
         cacheControl: "3600",
@@ -409,17 +515,21 @@
       });
 
       if (error) {
-        throw new Error(`Image upload failed: ${error.message}. Check that the public "${IMAGE_BUCKET}" Storage bucket exists.`);
+        throw new Error(
+          `Image upload failed: ${error.message}. Check that the "${IMAGE_BUCKET}" Storage bucket exists and allows uploads.`
+        );
       }
 
       return db.storage.from(IMAGE_BUCKET).getPublicUrl(path).data.publicUrl;
     }
 
-    // Build ONE post card. Notice we use textContent, never innerHTML,
-    // for anything a user typed.
     function renderPost(post) {
       const card = document.createElement("article");
       card.className = "post";
+      card.dataset.postId = String(post.id);
+      if (surprisePostId !== null && String(post.id) === String(surprisePostId)) {
+        card.classList.add("surprise-highlight");
+      }
 
       const kind = document.createElement("span");
       kind.className = "kind";
@@ -427,16 +537,17 @@
       card.append(kind);
 
       const title = document.createElement("h3");
-      title.textContent = post.title;
+      title.textContent = post.title || "Untitled";
       card.append(title);
 
       const link = post.link ? safeLink(post.link) : null;
-      if (link && post.kind === "image" && looksLikeImage(link)) {
-        const img = document.createElement("img");
-        img.src = link;
-        img.alt = post.title;
-        img.loading = "lazy";
-        card.append(img);
+
+      if (link && looksLikeImage(link)) {
+        const image = document.createElement("img");
+        image.src = link;
+        image.alt = post.title || "Post image";
+        image.loading = "lazy";
+        card.append(image);
       }
 
       const details = splitBodyAndMetadata(post.body);
@@ -449,10 +560,10 @@
       }
 
       if (details.partner || details.llm) {
-        const meta = document.createElement("p");
-        meta.className = "body";
-        meta.style.color = "var(--muted)";
-        meta.style.fontSize = ".82rem";
+        const metadata = document.createElement("p");
+        metadata.className = "body";
+        metadata.style.color = "var(--muted)";
+        metadata.style.fontSize = ".82rem";
 
         const parts = [];
         if (details.partner) parts.push(`Partner: ${details.partner}`);
@@ -460,48 +571,70 @@
           parts.push(details.llm === "None" ? "LLM: None used" : `LLM: ${details.llm}`);
         }
 
-        meta.textContent = parts.join(" · ");
-        card.append(meta);
+        metadata.textContent = parts.join(" · ");
+        card.append(metadata);
       }
 
-      if (link) {
-        const a = document.createElement("a");
-        a.href = link;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = "Open ↗";
-        card.append(a);
+      if (link && !looksLikeImage(link)) {
+        const anchor = document.createElement("a");
+        anchor.href = link;
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+        anchor.textContent = "Open ↗";
+        card.append(anchor);
       }
 
       const footer = document.createElement("footer");
-      const who = document.createElement("span");
-      const when = new Date(post.created_at).toLocaleString([], {
-        dateStyle: "medium",
-        timeStyle: "short"
-      });
-      who.textContent = `${post.author} · ${when}`;
+      const byline = document.createElement("span");
+      const createdAt = post.created_at ? new Date(post.created_at) : null;
+      const dateText = createdAt && !Number.isNaN(createdAt.getTime())
+        ? createdAt.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
+        : "";
+      byline.textContent = dateText ? `${post.author} · ${dateText}` : (post.author || "");
 
-      const likeBtn = document.createElement("button");
-      likeBtn.className = "like";
-      likeBtn.textContent = `♥ ${post.likes}`;
-      likeBtn.addEventListener("click", () => likePost(post.id, likeBtn));
+      const likeButton = document.createElement("button");
+      likeButton.className = "like";
+      likeButton.type = "button";
+      likeButton.textContent = `♥ ${post.likes ?? 0}`;
+      likeButton.addEventListener("click", () => likePost(post.id, likeButton));
 
-      footer.append(who, likeBtn);
+      footer.append(byline, likeButton);
       card.append(footer);
+
       return card;
     }
 
-    // Redraw the wall, showing only the selected kind and keeping
-    // the newest posts first.
     function drawWall() {
       const selectedKind = kindFilter.value;
-      const sorted = [...posts.values()]
+      const sortMode = sortFilter.value;
+      const sortedPosts = [...posts.values()]
         .filter((post) => selectedKind === "all" || post.kind === selectedKind)
-        .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        .sort((a, b) => {
+          if (sortMode === "shortest") {
+            // Shortest means the least text in the post's title and description.
+            const lengthA = `${a.title || ""}${splitBodyAndMetadata(a.body).body}`.trim().length;
+            const lengthB = `${b.title || ""}${splitBodyAndMetadata(b.body).body}`.trim().length;
+            return lengthA - lengthB || new Date(b.created_at) - new Date(a.created_at);
+          }
+
+          if (sortMode === "alphabetical") {
+            return (a.title || "").localeCompare(b.title || "", undefined, {
+              sensitivity: "base",
+              numeric: true
+            });
+          }
+
+          // Default: newest posts first.
+          return new Date(b.created_at) - new Date(a.created_at);
+        });
+
+      if (surprisePostId !== null && !sortedPosts.some((post) => String(post.id) === String(surprisePostId))) {
+        surprisePostId = null;
+      }
 
       wall.replaceChildren();
 
-      if (sorted.length === 0) {
+      if (sortedPosts.length === 0) {
         const empty = document.createElement("p");
         empty.className = "empty";
         empty.textContent = posts.size === 0
@@ -511,12 +644,10 @@
         return;
       }
 
-      for (const post of sorted) {
+      for (const post of sortedPosts) {
         wall.append(renderPost(post));
       }
     }
-
-    // ---------- Talking to the database ----------
 
     async function loadPosts() {
       const { data, error } = await db
@@ -526,28 +657,26 @@
         .limit(200);
 
       if (error) {
-        wall.innerHTML = "";
-        const p = document.createElement("p");
-        p.className = "empty";
-        p.textContent = "Couldn't load posts: " + error.message;
-        wall.append(p);
+        wall.replaceChildren();
+        const message = document.createElement("p");
+        message.className = "empty";
+        message.textContent = "Couldn't load posts: " + error.message;
+        wall.append(message);
         return;
       }
 
       posts.clear();
-      for (const post of data) posts.set(post.id, post);
+      for (const post of data || []) posts.set(post.id, post);
       drawWall();
     }
 
-    async function likePost(id, btn) {
-      btn.disabled = true;
+    async function likePost(id, button) {
+      button.disabled = true;
 
-      // "rpc" calls a function that lives inside the database.
-      // We can't just change the likes number directly — the database
-      // doesn't allow updates.
+      // DATABASE: Existing like_post RPC and its post_id argument.
       const { data, error } = await db.rpc("like_post", { post_id: id });
 
-      btn.disabled = false;
+      button.disabled = false;
 
       if (error) {
         alert("Couldn't like: " + error.message);
@@ -561,13 +690,11 @@
       }
     }
 
-    // ---------- Adding a new post ----------
-
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
 
-      const button = form.querySelector("button");
-      button.disabled = true;
+      const submitButton = form.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
       statusEl.className = "";
       statusEl.textContent = "Posting…";
 
@@ -575,7 +702,6 @@
         let submittedLink = document.getElementById("link").value.trim() || null;
         const selectedImage = imageFileInput.files?.[0] || null;
 
-        // If an image was selected, upload it and use its URL as the post link.
         if (selectedImage) {
           statusEl.textContent = "Uploading image…";
           submittedLink = await uploadImage(selectedImage);
@@ -584,16 +710,14 @@
         const plainBody = document.getElementById("body").value.trim();
         const partner = document.getElementById("partner").value.trim();
         const llm = document.getElementById("llm").value;
-
         const hasMetadata = Boolean(partner || llm);
 
-        // Keep the existing database schema unchanged by storing
-        // partner and LLM details in the existing body column.
         const storedBody = [
           plainBody,
           hasMetadata ? `${META_MARKER}${JSON.stringify({ partner, llm })}-->` : ""
         ].filter(Boolean).join("");
 
+        // DATABASE: Keep the existing posts table and its column names.
         const newPost = {
           author: document.getElementById("author").value.trim(),
           kind: document.getElementById("kind").value,
@@ -616,30 +740,25 @@
           return;
         }
 
-        statusEl.textContent = "Posted! 🎉";
         posts.set(data.id, data);
         drawWall();
+        statusEl.textContent = "Posted! 🎉";
 
-        // Keep the name and post type, clear the other fields.
-        ["title", "body", "link", "partner"].forEach((f) => {
-          document.getElementById(f).value = "";
+        ["title", "body", "link", "partner"].forEach((fieldId) => {
+          document.getElementById(fieldId).value = "";
         });
-
         document.getElementById("llm").value = "";
         imageFileInput.value = "";
 
       } catch (error) {
         statusEl.className = "error";
         statusEl.textContent = error.message || "Something went wrong while posting.";
-
       } finally {
-        button.disabled = false;
+        submitButton.disabled = false;
       }
     });
 
-    // ---------- Live updates ----------
-    // When ANYONE in class posts or likes, the database tells every open
-    // page, so the wall updates without refreshing.
+    // DATABASE: Keep the existing posts realtime subscription.
     db.channel("wall")
       .on("postgres_changes", {
         event: "*",
@@ -648,7 +767,7 @@
       }, (change) => {
         if (change.eventType === "DELETE") {
           posts.delete(change.old.id);
-        } else {
+        } else if (change.new) {
           posts.set(change.new.id, change.new);
         }
         drawWall();
