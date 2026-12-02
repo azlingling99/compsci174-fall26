@@ -250,8 +250,30 @@
       .wall-toolbar { justify-content: flex-start; flex-wrap: wrap; }
       .post footer { align-items: flex-start; }
     }
+
+    /* Small, unobtrusive course credit at the bottom of the page. */
+    .course-credit {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: .72rem;
+      line-height: 1.4;
+    }
+
+    .course-credit a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .course-credit a:hover {
+      color: var(--accent);
+    }
   </style>
 </head>
+
 <body>
   <header>
     <button
@@ -323,6 +345,7 @@
     <div class="wall-content">
       <div class="wall-toolbar">
         <button id="surprise-button" class="surprise-button" type="button">Surprise me</button>
+
         <label for="kind-filter">Filter posts:</label>
         <select id="kind-filter">
           <option value="all">All kinds</option>
@@ -346,6 +369,11 @@
       </section>
     </div>
   </main>
+
+  <footer class="course-credit">
+    This web page created in partial fulfillment of the Constellation course
+    <a href="https://courses.cs.duke.edu/current/compsci174cn/" target="_blank" rel="noopener noreferrer">Compsci 174CN</a>.
+  </footer>
 
   <script type="module">
     import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -527,6 +555,7 @@
       const card = document.createElement("article");
       card.className = "post";
       card.dataset.postId = String(post.id);
+
       if (surprisePostId !== null && String(post.id) === String(surprisePostId)) {
         card.classList.add("surprise-highlight");
       }
@@ -587,9 +616,11 @@
       const footer = document.createElement("footer");
       const byline = document.createElement("span");
       const createdAt = post.created_at ? new Date(post.created_at) : null;
+
       const dateText = createdAt && !Number.isNaN(createdAt.getTime())
         ? createdAt.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
         : "";
+
       byline.textContent = dateText ? `${post.author} · ${dateText}` : (post.author || "");
 
       const likeButton = document.createElement("button");
@@ -607,6 +638,7 @@
     function drawWall() {
       const selectedKind = kindFilter.value;
       const sortMode = sortFilter.value;
+
       const sortedPosts = [...posts.values()]
         .filter((post) => selectedKind === "all" || post.kind === selectedKind)
         .sort((a, b) => {
@@ -614,6 +646,7 @@
             // Shortest means the least text in the post's title and description.
             const lengthA = `${a.title || ""}${splitBodyAndMetadata(a.body).body}`.trim().length;
             const lengthB = `${b.title || ""}${splitBodyAndMetadata(b.body).body}`.trim().length;
+
             return lengthA - lengthB || new Date(b.created_at) - new Date(a.created_at);
           }
 
@@ -628,7 +661,10 @@
           return new Date(b.created_at) - new Date(a.created_at);
         });
 
-      if (surprisePostId !== null && !sortedPosts.some((post) => String(post.id) === String(surprisePostId))) {
+      if (
+        surprisePostId !== null &&
+        !sortedPosts.some((post) => String(post.id) === String(surprisePostId))
+      ) {
         surprisePostId = null;
       }
 
@@ -640,6 +676,7 @@
         empty.textContent = posts.size === 0
           ? "No posts yet. Be the first!"
           : "No posts match this filter.";
+
         wall.append(empty);
         return;
       }
@@ -658,6 +695,7 @@
 
       if (error) {
         wall.replaceChildren();
+
         const message = document.createElement("p");
         message.className = "empty";
         message.textContent = "Couldn't load posts: " + error.message;
@@ -667,6 +705,7 @@
 
       posts.clear();
       for (const post of data || []) posts.set(post.id, post);
+
       drawWall();
     }
 
@@ -684,6 +723,7 @@
       }
 
       const post = posts.get(id);
+
       if (post) {
         post.likes = data;
         drawWall();
@@ -747,6 +787,7 @@
         ["title", "body", "link", "partner"].forEach((fieldId) => {
           document.getElementById(fieldId).value = "";
         });
+
         document.getElementById("llm").value = "";
         imageFileInput.value = "";
 
@@ -770,6 +811,7 @@
         } else if (change.new) {
           posts.set(change.new.id, change.new);
         }
+
         drawWall();
       })
       .subscribe();
